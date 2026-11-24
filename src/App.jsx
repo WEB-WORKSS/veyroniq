@@ -14,8 +14,6 @@ import ForgotPassword from "./pages/ForgotPassword.jsx";
 
 const Onboarding = lazy(() => import("./pages/Onboarding.jsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
-// Public company & AWS Activate information page.
-const ApplicationCenter = lazy(() => import("./pages/ApplicationCenter.jsx"));
 
 class ErrorBoundary extends Component {
   state = { error: null };
@@ -65,7 +63,6 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/app" element={<ApplicationCenter />} />
         </Routes>
       </Suspense>
     </ErrorBoundary>

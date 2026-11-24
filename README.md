@@ -33,7 +33,6 @@ npm run dev                  # http://localhost:5173
 | `/login`, `/signup`, `/forgot-password` | Authentication (Amazon Cognito) |
 | `/onboarding` | Workspace setup after sign-up |
 | `/dashboard` | Customer workspace: overview, assets, alerts, work orders, inspections, reports, activity, settings |
-| `/app` | Public company & AWS Activate information (brand assets, LinkedIn kit, AWS architecture and answers, checklist) |
 | `/privacy`, `/terms` | Legal (prerendered) |
 | anything else | 404 |
 
@@ -69,12 +68,6 @@ When `VITE_API_URL` is set and a user is signed in, the dashboard calls:
 - `GET/PUT {API}/profile` → onboarding answers
 
 Each request sends `Authorization: Bearer <Cognito ID token>`. The API must verify the token (API Gateway Cognito authorizer) and scope data to the user's organisation. Suggested build: API Gateway + Lambda + DynamoDB.
-
-### Company & AWS Activate information (`/app`)
-
-`/app` is public: anyone can open https://www.veyroniq.site/app. It shows the business record, brand assets, LinkedIn kit, AWS architecture and all 14 AWS Activate answers with copy and download buttons. The readiness checklist is saved in each visitor's own browser.
-
-Note: this repository is public, so `src/data/*` and `docs/*` (including the drafted AWS answers) are readable on GitHub. They contain no secrets.
 
 ## SEO
 
