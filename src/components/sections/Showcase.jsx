@@ -84,8 +84,8 @@ export function Showcase() {
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-muted">The full sample workspace adds assets, alerts, work orders, inspections, reports and CSV/PDF export.</p>
-          <Link to="/dashboard" className="btn btn-primary">Open the full sample workspace <ArrowRight className="size-4" /></Link>
+          <p className="text-sm text-muted">The full live demo adds assets, alerts, work orders, inspections, reports and CSV/PDF export.</p>
+          <Link to="/demo" className="btn btn-primary">Open the full live demo <ArrowRight className="size-4" /></Link>
         </div>
       </div>
     </section>

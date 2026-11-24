@@ -6,10 +6,10 @@ import { aws } from "../../data/business.js";
 
 export function Solutions() {
   const S = [
-    { i: Factory, t: "Manufacturing plants", who: "Maintenance and reliability teams running motors, gearboxes, pumps and conveyors on production lines.", c: "A single stopped line idles operators and misses shipments, while technicians spend rounds checking healthy machines.", u: "Watch health by line, act on ranked alerts and plan bearing and seal work into weekly stops.", b: "Fewer emergency call-outs and work that fits the production schedule." },
-    { i: Wheat, t: "Food processing", who: "Engineering teams responsible for refrigeration, mixers, fillers and packaging lines.", c: "A failing compressor or filler can force product to be held or discarded, and hygiene schedules leave little room for unplanned work.", u: "Track compressor discharge temperature and vibration trends, and schedule repairs around sanitation windows.", b: "Earlier warning on the equipment that protects product quality." },
-    { i: Mountain, t: "Mining operations", who: "Site maintenance crews for crushers, conveyors, pumps and haulage support equipment.", c: "Harsh conditions accelerate wear, and one gearbox failure can idle a whole circuit far from parts and people.", u: "Follow gear-mesh vibration and oil temperature, and order parts before the failure window opens.", b: "Fewer circuit-wide stoppages and better-planned shutdowns." },
-    { i: Flame, t: "Oil & gas and equipment operators", who: "Operators of pumps, compressors and rotating equipment at plants, remote sites and rented fleets.", c: "Travel to remote sites is expensive, and seal or bearing failures carry safety and environmental cost.", u: "See fleet-wide health remotely and send technicians to the highest-risk asset first.", b: "Fewer wasted trips and earlier action on safety-relevant failures." },
+    { id: "manufacturing", i: Factory, t: "Manufacturing plants", who: "Maintenance and reliability teams running motors, gearboxes, pumps and conveyors on production lines.", c: "A single stopped line idles operators and misses shipments, while technicians spend rounds checking healthy machines.", u: "Watch health by line, act on ranked alerts and plan bearing and seal work into weekly stops.", b: "Fewer emergency call-outs and work that fits the production schedule." },
+    { id: "food-processing", i: Wheat, t: "Food processing", who: "Engineering teams responsible for refrigeration, mixers, fillers and packaging lines.", c: "A failing compressor or filler can force product to be held or discarded, and hygiene schedules leave little room for unplanned work.", u: "Track compressor discharge temperature and vibration trends, and schedule repairs around sanitation windows.", b: "Earlier warning on the equipment that protects product quality." },
+    { id: "mining", i: Mountain, t: "Mining operations", who: "Site maintenance crews for crushers, conveyors, pumps and haulage support equipment.", c: "Harsh conditions accelerate wear, and one gearbox failure can idle a whole circuit far from parts and people.", u: "Follow gear-mesh vibration and oil temperature, and order parts before the failure window opens.", b: "Fewer circuit-wide stoppages and better-planned shutdowns." },
+    { id: "oil-gas", i: Flame, t: "Oil & gas and equipment operators", who: "Operators of pumps, compressors and rotating equipment at plants, remote sites and rented fleets.", c: "Travel to remote sites is expensive, and seal or bearing failures carry safety and environmental cost.", u: "See fleet-wide health remotely and send technicians to the highest-risk asset first.", b: "Fewer wasted trips and earlier action on safety-relevant failures." },
   ];
   return (
     <section id="solutions" className="border-y border-line bg-bg-2 py-24">
@@ -17,7 +17,7 @@ export function Solutions() {
         <SectionHead eyebrow="Who it's for" title="Built for operations where downtime is expensive." />
         <div className="grid gap-4 md:grid-cols-2">
           {S.map((s) => (
-            <article key={s.t} className="card p-6">
+            <article key={s.t} id={s.id} className="card scroll-mt-24 p-6">
               <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-blue/15"><s.i className="size-5 text-blue-2" /></span><h3 className="text-lg font-bold">{s.t}</h3></div>
               <p className="mt-3 text-sm text-muted">{s.who}</p>
               <dl className="mt-4 space-y-3 text-sm">
@@ -34,11 +34,11 @@ export function Solutions() {
 }
 
 const PLANS = [
-  { k: "starter", name: "Pilot", for: "One line or a small set of critical assets.", monthly: 149, annual: 124, assets: "Up to 25 monitored assets", cta: ["Request early access", "/#contact"],
+  { k: "starter", name: "Pilot", for: "One line or a small set of critical assets.", monthly: 149, annual: 124, assets: "Up to 25 monitored assets", cta: ["Request early access", "/contact?plan=Pilot"],
     f: ["Machine health monitoring", "Alerts and anomaly flags", "Work orders and inspections", "Basic downtime reporting", "1 site · up to 5 users", "Email support"] },
-  { k: "growth", name: "Plant", for: "A full plant with several lines and utilities.", monthly: 499, annual: 415, assets: "Up to 150 monitored assets", hl: true, cta: ["Choose Plant", "/#contact"],
+  { k: "growth", name: "Plant", for: "A full plant with several lines and utilities.", monthly: 499, annual: 415, assets: "Up to 150 monitored assets", hl: true, cta: ["Request access", "/contact?plan=Plant"],
     f: ["Everything in Pilot", "Failure-window forecasts", "Ranked maintenance recommendations", "Advanced downtime & MTBF analytics", "CSV and PDF reporting", "Up to 25 users"] },
-  { k: "ent", name: "Enterprise", for: "Multi-site operators and equipment fleets.", monthly: null, assets: "Custom asset volumes", cta: ["Contact Sales", "/#contact"],
+  { k: "ent", name: "Enterprise", for: "Multi-site operators and equipment fleets.", monthly: null, assets: "Custom asset volumes", cta: ["Contact us", "/contact?plan=Enterprise"],
     f: ["Everything in Plant", "Multiple sites and organisation controls", "Integrations agreed during onboarding", "Enterprise onboarding", "Negotiated commercial terms"] },
 ];
 
@@ -49,7 +49,7 @@ export function Pricing() {
     <section id="pricing" className="py-24">
       <div className="wrap">
         <SectionHead center eyebrow="Pricing" title="Priced by the assets you monitor."
-          lede="Indicative launch pricing. Final pricing is being set with early-access customers, and no payment is taken today — every plan starts with an early-access conversation." />
+          lede="Proposed launch pricing. Final pricing is being set with early-access customers, and no payment is taken today. Every plan starts with an early-access conversation." />
         <div className="mb-10 flex justify-center">
           <div className="inline-flex rounded-xl border border-line-2 bg-panel p-1" role="group" aria-label="Billing period">
             {[["Monthly", false], ["Annual", true]].map(([l, v]) => (
@@ -77,6 +77,7 @@ export function Pricing() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-center text-xs text-faint">Proposed prices in USD, excluding taxes. Early-access teams are onboarded directly by the founder.</p>
         <div className="mt-12 overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[560px] text-sm">
             <caption className="sr-only">Plan comparison</caption>
@@ -87,7 +88,7 @@ export function Pricing() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {[["Can I buy a plan today?", "Not yet. Veyroniq is building its initial product. Plans open first to early-access teams, and pricing is confirmed with them before any billing starts."],
             ["What counts as a monitored asset?", "One machine with at least one connected sensor stream — for example a pump, motor, gearbox, fan or compressor."],
-            ["Is there a free trial?", "No trial is offered yet. You can explore the full sample workspace without an account, and early-access teams work with us on their own equipment."]].map(([q, a]) => (
+            ["Is there a free trial?", "No trial is offered yet. You can explore the full live demo without an account, and early-access teams work with us on their own equipment."]].map(([q, a]) => (
             <div key={q} className="rounded-2xl border border-line p-5"><h3 className="text-sm font-bold">{q}</h3><p className="mt-2 text-sm text-muted">{a}</p></div>
           ))}
         </div>
@@ -117,6 +118,7 @@ export function AwsSection() {
             );
           })}
         </ol>
+        <p className="mt-6 text-sm text-muted">These services are proposed, not yet deployed. The live demo runs in your browser on sample data. <Link to="/technology" className="font-semibold text-blue hover:underline">The full architecture</Link></p>
         <div className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-2">
           {aws.services.map((s) => <p key={s.name} className="border-b border-line pb-3 text-sm"><b className="text-ink">{s.name}:</b> <span className="text-muted">{s.purpose}</span></p>)}
         </div>

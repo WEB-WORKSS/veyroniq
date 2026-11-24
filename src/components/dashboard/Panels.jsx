@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { BellRing, CheckCheck, Wrench, XCircle, FileDown, Printer, RotateCcw, Trash2, History, AlertTriangle, Gauge, ClipboardList, CalendarClock } from "lucide-react";
 import { Chip, Empty, ConfirmModal } from "../ui/primitives.jsx";
@@ -16,7 +17,7 @@ export function Overview({ ws, go }) {
   const risks = Object.entries(FORECASTS).map(([id, f]) => ({ a: d.assets.find((x) => x.id === id), f })).filter((x) => x.a).sort((x, y) => x.f.window[0] - y.f.window[0]);
   return (
     <>
-      <PageHead title={`Good to see you${ws.profile?.workspace ? ` · ${ws.profile.workspace}` : ""}`} sub="What needs attention across the plant today." />
+      <PageHead title={`Plant overview`} sub="What needs attention across the plant today." />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {KPI.map(([I, k, v, view]) => (
           <button key={k} onClick={() => go(view)} className="card p-5 text-left transition hover:border-line-2">
@@ -150,29 +151,18 @@ export function Activity({ ws }) {
   );
 }
 
-export function Settings({ ws, user, configured, onSignOut }) {
+export function Settings({ ws }) {
   const toast = useToast();
   const [confirm, setConfirm] = useState(null);
-  const p = ws.profile || {};
   return (
     <>
       <PageHead title="Settings" />
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="card p-6">
-          <h2 className="text-base font-bold">Account</h2>
-          {user ? (
-            <dl className="mt-4 space-y-2 text-sm"><div className="flex justify-between"><dt className="text-muted">Name</dt><dd>{user.name}</dd></div><div className="flex justify-between"><dt className="text-muted">Email</dt><dd>{user.email}</dd></div><div className="flex justify-between"><dt className="text-muted">Role</dt><dd>{user.isAdmin ? "Administrator" : "Member"}</dd></div></dl>
-          ) : <p className="mt-3 text-sm text-muted">You're using the sample workspace without an account. {configured ? "" : "Accounts open with early access."}</p>}
-          {user && <button className="btn btn-line mt-5" onClick={onSignOut}>Sign out of all devices</button>}
+        <section className="card p-6 lg:col-span-2">
+          <h2 className="text-base font-bold">About this demo</h2>
+          <p className="mt-2 text-sm text-muted">There are no accounts in the demo. Everything you see is fictional sample data for an imaginary packaging plant (Ridgeway Packaging), and every change you make is stored only in this browser. In production, sign-in, roles and records would be handled by the AWS services described on the Technology page.</p>
+          <Link to="/technology" className="btn btn-line mt-5">See the proposed architecture</Link>
         </section>
-        <section id="workspace" className="card p-6">
-          <h2 className="text-base font-bold">Workspace</h2>
-          {ws.profile ? (
-            <dl className="mt-4 space-y-2 text-sm">{[["Workspace", p.workspace], ["Organisation", p.organization], ["Industry", p.industry], ["Company size", p.size], ["Primary use", p.useCase], ["Equipment", (p.equipment || []).join(", ")], ["Critical assets", p.assetCount], ["Top priority", p.priority]].map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-muted">{k}</dt><dd className="text-right">{v || "—"}</dd></div>)}</dl>
-          ) : <p className="mt-3 text-sm text-muted">No workspace profile yet. <a href="/onboarding" className="text-cyan underline">Run setup</a>.</p>}
-          {ws.profile && <a href="/onboarding" className="btn btn-line mt-5">Edit workspace setup</a>}
-        </section>
-        {ws.mode === "local" && (
           <section className="card p-6 lg:col-span-2">
             <h2 className="text-base font-bold">Sample data</h2>
             <p className="mt-2 text-sm text-muted">This workspace is stored only in this browser. It isn't backed up or shared.</p>
@@ -181,10 +171,9 @@ export function Settings({ ws, user, configured, onSignOut }) {
               <button className="btn btn-line hover:border-crit hover:text-crit" onClick={() => setConfirm("clear")}><Trash2 className="size-4" />Clear workspace from this browser</button>
             </div>
           </section>
-        )}
       </div>
       <ConfirmModal open={confirm === "reset"} onClose={() => setConfirm(null)} title="Reset sample data?" confirmLabel="Reset" body="All assets, alerts, work orders and inspections go back to the original sample. Your changes will be lost." onConfirm={async () => { await ws.resetSample(); toast("Sample data reset."); }} />
-      <ConfirmModal open={confirm === "clear"} onClose={() => setConfirm(null)} title="Clear this workspace?" confirmLabel="Clear" body="Removes the workspace and setup answers from this browser. You'll start fresh next time." onConfirm={() => { ws.clearAll(); location.href = "/"; }} />
+      <ConfirmModal open={confirm === "clear"} onClose={() => setConfirm(null)} title="Clear this workspace?" confirmLabel="Clear" body="Removes the demo workspace from this browser. You'll start again from the original sample next time." onConfirm={() => { ws.clearAll(); location.href = "/demo"; }} />
     </>
   );
 }

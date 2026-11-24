@@ -24,13 +24,7 @@ function card(x, y) {
   <text x="${x + 36}" y="${y + 204}" font-family="${FONT}" font-size="14" font-weight="700" fill="#8A5205">Bearing wear · likely in 18–26 days</text></g>`;
 }
 
-const banner = `<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
-<rect width="1584" height="396" fill="#FFFFFF"/><rect y="394" width="1584" height="2" fill="#1F5BF0"/>
-${mark(440, 92, 1.6)}<text x="506" y="128" font-family="${FONT}" font-weight="800" font-size="30" letter-spacing="7" fill="#0B1324">VEYRONIQ</text>
-<text x="440" y="200" font-family="${FONT}" font-weight="800" font-size="40" fill="#0B1324">Know which machine will fail —</text>
-<text x="440" y="248" font-family="${FONT}" font-weight="800" font-size="40" fill="#1F5BF0">before it stops your line.</text>
-<text x="440" y="296" font-family="${FONT}" font-size="20" fill="#4A5568">Predictive maintenance for industrial equipment · veyroniq.site</text>
-${card(1140, 80)}</svg>`;
+
 
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#FFFFFF"/><rect y="624" width="1200" height="6" fill="#1F5BF0"/>
@@ -43,7 +37,6 @@ ${card(740, 330)}</svg>`;
 
 const logoT = `<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="240" viewBox="0 0 220 40">${mark(0, 4, 1)}<text x="44" y="27.5" font-family="${FONT}" font-weight="800" font-size="19" letter-spacing="3.2" fill="#0B1324">VEYRONIQ</text></svg>`;
 
-await sharp(Buffer.from(banner)).png().toFile("public/assets/linkedin-banner.png");
 await sharp(Buffer.from(og)).png().toFile("public/assets/og-image.png");
 await sharp(Buffer.from(logoT)).png().toFile("public/assets/logo-transparent.png");
 await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 32 32">${mark(0, 0, 1)}</svg>`)).png().toFile("public/assets/logo-mark-400.png");

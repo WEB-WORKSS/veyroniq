@@ -5,9 +5,9 @@ import { business } from "../../data/business.js";
 export function Footer() {
   const li = business.facts.linkedinCompanyUrl;
   const cols = [
-    ["Product", [["Product", "/#product"], ["How It Works", "/#how-it-works"], ["Sample workspace", "/dashboard"], ["Pricing", "/#pricing"]]],
-    ["Solutions", [["Manufacturing", "/#solutions"], ["Food processing", "/#solutions"], ["Mining", "/#solutions"], ["Oil & gas", "/#solutions"]]],
-    ["Company", [["Technology", "/#technology"], ["Team", "/#team"], ["Contact", "/#contact"], ["FAQ", "/#faq"]]],
+    ["Product", [["Platform overview", "/product"], ["How it works", "/how-it-works"], ["Live demo", "/demo"], ["Pricing", "/pricing"], ["Roadmap", "/about#roadmap"]]],
+    ["Solutions", [["Manufacturing", "/solutions#manufacturing"], ["Food processing", "/solutions#food-processing"], ["Mining", "/solutions#mining"], ["Oil & gas", "/solutions#oil-gas"]]],
+    ["Company", [["About & team", "/about"], ["Technology (AWS)", "/technology"], ["Security & safeguards", "/security"], ["FAQ", "/contact#faq"], ["Contact", "/contact"]]],
     ["Legal", [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"]]],
   ];
   return (
@@ -27,8 +27,8 @@ export function Footer() {
         ))}
       </div>
       <div className="wrap flex flex-col justify-between gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row">
-        <p>© {business.copyrightYear} {business.name}. All rights reserved.</p>
-        <p>Building the initial product · Workspace demos use sample data.</p>
+        <p>© {business.copyrightYear} {business.name} · {business.domain}</p>
+        <p>Building the initial product · Early access open · The live demo uses sample data.</p>
       </div>
     </footer>
   );

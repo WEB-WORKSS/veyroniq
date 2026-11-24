@@ -25,11 +25,11 @@ function Console() {
   const y = (v) => H - 8 - (v / 10) * (H - 16);
   const d = pts.map((v, i) => `${i ? "L" : "M"}${((i / (pts.length - 1)) * W).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
   return (
-    <div className="relative rounded-2xl border border-line-2 bg-panel shadow-[0_24px_60px_-28px_rgba(15,23,42,.25)]" aria-label="Illustration of the Veyroniq asset health console with sample data" role="img">
+    <div className="relative rounded-2xl border border-line-2 bg-panel shadow-[0_24px_60px_-28px_rgba(15,23,42,.25)]" aria-label="Veyroniq asset health console from the live demo, showing sample data" role="img">
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
         <span className="flex gap-1.5">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-line-2" />)}</span>
         <span className="font-mono text-xs text-muted">Line 3 · Filling &amp; capping</span>
-        <span className="chip ml-auto border-warn/30 bg-warn/10 text-warn">Sample data</span>
+        <span className="chip ml-auto border-warn/30 bg-warn/10 text-warn">Demo data</span>
       </div>
       <div className="grid gap-0 sm:grid-cols-[180px_1fr]">
         <ul className="hidden border-r border-line p-3 sm:block">
@@ -68,7 +68,7 @@ export function Hero() {
       <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.02fr_1fr]">
         <div className="rise">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line-2 bg-panel/70 px-3 py-1 text-xs text-muted">
-            <i className="size-1.5 rounded-full bg-cyan" />Predictive maintenance for industrial equipment
+            <i className="pulse-dot size-1.5 rounded-full bg-ok" />Early access open · pilots on one production line
           </p>
           <h1 className="text-[clamp(2.4rem,5.6vw,4.1rem)] font-extrabold leading-[1.02]">
             Know which machine will fail — <span className="text-blue">before it stops your line.</span>
@@ -76,10 +76,10 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-muted">
             Veyroniq reads vibration, temperature, pressure and maintenance history to flag abnormal machine behaviour, estimate when a failure is likely and tell your maintenance team what to fix first.
           </p>
-          <p className="mt-3 text-sm text-faint">For maintenance and reliability teams in manufacturing, food processing, mining and oil &amp; gas.</p>
+          <p className="mt-3 text-sm text-faint">Predictive maintenance software for maintenance and reliability teams in manufacturing, food processing, mining and oil &amp; gas.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/dashboard" className="btn btn-primary btn-lg"><PlayCircle className="size-4" />Explore the sample workspace</Link>
-            <Link to="/#contact" className="btn btn-line btn-lg">Request early access <ArrowRight className="size-4" /></Link>
+            <Link to="/contact" className="btn btn-primary btn-lg">Request early access <ArrowRight className="size-4" /></Link>
+            <Link to="/demo" className="btn btn-line btn-lg"><PlayCircle className="size-4" />Explore the live demo</Link>
           </div>
         </div>
         <div className="rise [animation-delay:120ms]"><Console /></div>

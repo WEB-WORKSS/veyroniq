@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createStore } from "../lib/store.js";
-import { useAuth } from "./useAuth.jsx";
 import { uid } from "../lib/utils.js";
 
 /** Loads the workspace and exposes CRUD helpers that persist after every change and log activity. */
 export function useWorkspace() {
-  const { user } = useAuth();
-  const store = useMemo(() => createStore(user), [user]);
+  const store = useMemo(() => createStore(), []);
   const [data, setData] = useState(null);
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState(null);
@@ -23,11 +21,11 @@ export function useWorkspace() {
   const commit = useCallback(async (fn, text) => {
     const prev = dataRef.current;
     const next = fn(structuredClone(prev));
-    if (text) next.activity = [{ id: uid("ev"), at: new Date().toISOString(), text, by: user?.name || "You" }, ...(next.activity || [])].slice(0, 200);
+    if (text) next.activity = [{ id: uid("ev"), at: new Date().toISOString(), text, by: "You" }, ...(next.activity || [])].slice(0, 200);
     dataRef.current = next; setData(next);
     try { await store.save(next); }
     catch (e) { dataRef.current = prev; setData(prev); throw e; }
-  }, [store, user]);
+  }, [store]);
 
   const crud = (col, prefix, label) => ({
     create: (rec, desc) => commit((d) => { d[col] = [{ ...rec, id: rec.id || uid(prefix) }, ...d[col]]; return d; }, desc || `${label} created: ${rec.title || rec.name}`),

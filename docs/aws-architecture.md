@@ -1,6 +1,6 @@
 # Veyroniq — AWS architecture
 
-> Generated from `src/data/business.js` by `npm run docs`. Edit the business record, not this file.
+> Mirrors `src/data/business.js`. Update both together.
 
 Veyroniq is being designed as an event-driven platform on AWS. Plant gateways would stream telemetry into AWS IoT Core, readings would be stored in Amazon Timestream and Amazon S3, AWS Lambda would score new data, and models on Amazon SageMaker and Amazon Bedrock would turn it into failure forecasts and plain-language recommendations. These services make up the proposed production architecture; none is described as running in production yet.
 
@@ -24,10 +24,10 @@ Veyroniq is being designed as an event-driven platform on AWS. Plant gateways wo
 | Amazon Bedrock | Generates maintenance recommendations and summarises asset history. | proposed |
 | Amazon DynamoDB | Holds assets, health scores, alerts, work orders and recommendations. | proposed |
 | Amazon API Gateway | Provides the authenticated workspace API used by the web app. | proposed |
-| Amazon Cognito | Manages user sign-up, sign-in and password recovery. Client integration is written in this codebase; no user pool is configured yet. | in-progress |
+| Amazon Cognito | Manages user sign-up, sign-in, roles and password recovery. | proposed |
 
 Nothing above is deployed to production. Only describe a service as "running" or say "Built on AWS" once it is deployed and in use.
 
 ## Application stack
 
-React 18, Vite, Tailwind CSS, React Router, amazon-cognito-identity-js, Vercel (website hosting)
+React 18, Vite, Tailwind CSS, React Router, Vercel (website hosting)

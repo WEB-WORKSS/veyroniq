@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import { LayoutGrid, Boxes, BellRing, ClipboardList, ClipboardCheck, FileBarChart, History, Settings as Cog, LogOut, Search, Menu, X, ChevronsUpDown } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { LayoutGrid, Boxes, BellRing, ClipboardList, ClipboardCheck, FileBarChart, History, Settings as Cog, Search, Menu, X, ChevronsUpDown, FlaskConical, RotateCcw } from "lucide-react";
 import { LogoMark } from "../components/ui/Logo.jsx";
 import { Chip, Spinner } from "../components/ui/primitives.jsx";
-import { useAuth } from "../hooks/useAuth.jsx";
 import { useWorkspace } from "../hooks/useWorkspace.js";
 import { Assets, WorkOrders, Inspections } from "../components/dashboard/Records.jsx";
 import { Overview, Alerts, Reports, Activity, Settings } from "../components/dashboard/Panels.jsx";
@@ -15,10 +14,8 @@ const NAV = [
   ["inspections", "Inspections", ClipboardCheck], ["reports", "Reports", FileBarChart], ["activity", "Activity", History], ["settings", "Settings", Cog],
 ];
 
-export default function Dashboard() {
-  const { user, ready, configured, signOut } = useAuth();
+export default function Demo() {
   const [params, setParams] = useSearchParams();
-  const nav = useNavigate();
   const ws = useWorkspace();
   const [side, setSide] = useState(false);
   const [bell, setBell] = useState(false);
@@ -30,20 +27,18 @@ export default function Dashboard() {
   useEffect(() => { setSide(false); }, [view]);
   useEffect(() => { if (!bell) return; const c = (e) => !bellRef.current?.contains(e.target) && setBell(false); document.addEventListener("mousedown", c); return () => document.removeEventListener("mousedown", c); }, [bell]);
 
-  if (configured && ready && !user) return <Navigate to="/login" state={{ from: "/dashboard" }} replace />;
-  if (!ready || (!ws.data && !ws.error)) return <div className="grid min-h-screen place-items-center"><Spinner className="size-6 text-muted" /></div>;
+  if (!ws.data && !ws.error) return <div className="grid min-h-screen place-items-center"><Spinner className="size-6 text-muted" /></div>;
   if (ws.error) return <div className="grid min-h-screen place-items-center p-6 text-center"><div><p className="text-lg font-bold">We couldn't load your workspace.</p><p className="mt-1 text-sm text-muted">{ws.error}</p><button className="btn btn-primary mt-5" onClick={() => location.reload()}>Try again</button></div></div>;
 
   const go = (v, assetQuery = "") => { setFocus(assetQuery); setParams(v === "overview" ? {} : { view: v }); };
   const openAlerts = ws.data.alerts.filter((a) => a.status === "open");
   const wsName = ws.profile?.workspace || SAMPLE_WORKSPACE.name;
-  const doSignOut = async () => { await signOut(); nav("/"); };
   const search = (e) => { e.preventDefault(); if (q.trim()) { go("assets", q.trim()); setQ(""); } };
 
   const panel = {
     overview: <Overview ws={ws} go={go} />, assets: <Assets ws={ws} initialQuery={focus} />, alerts: <Alerts ws={ws} go={go} />,
     "work-orders": <WorkOrders ws={ws} />, inspections: <Inspections ws={ws} />, reports: <Reports ws={ws} />, activity: <Activity ws={ws} />,
-    settings: <Settings ws={ws} user={user} configured={configured} onSignOut={doSignOut} />,
+    settings: <Settings ws={ws} />,
   }[view];
 
   return (
@@ -61,12 +56,8 @@ export default function Dashboard() {
           ))}
         </nav>
         <div className="border-t border-line p-3">
-          {ws.mode === "local" && <p className="mb-3 rounded-lg bg-warn/10 px-3 py-2 text-[0.72rem] text-warn">Sample workspace · saved in this browser only</p>}
-          {user ? (
-            <div className="flex items-center gap-2"><span className="grid size-8 place-items-center rounded-full bg-blue text-xs font-bold text-white">{(user.name || user.email)[0].toUpperCase()}</span><span className="min-w-0 flex-1 truncate text-xs">{user.name}<span className="block text-faint">{user.email}</span></span><button className="btn btn-ghost p-1.5" aria-label="Sign out" onClick={doSignOut}><LogOut className="size-4" /></button></div>
-          ) : (
-            <div className="grid gap-2"><Link to="/#contact" className="btn btn-primary text-xs">Request early access</Link><Link to="/" className="btn btn-ghost text-xs">Back to website</Link></div>
-          )}
+          <p className="mb-3 rounded-lg bg-warn/10 px-3 py-2 text-[0.72rem] text-warn">Live demo · sample data · saved in this browser only</p>
+          <div className="grid gap-2"><Link to="/contact" className="btn btn-primary text-xs">Request a pilot on real data</Link><Link to="/" className="btn btn-ghost text-xs">Back to website</Link></div>
         </div>
       </aside>
       {side && <div className="fixed inset-0 z-[60] bg-black/50 lg:hidden" onClick={() => setSide(false)} />}
@@ -79,7 +70,7 @@ export default function Dashboard() {
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
             <input id="ws-search" type="search" className="input pl-9" placeholder="Search assets by tag or name…" value={q} onChange={(e) => setQ(e.target.value)} />
           </form>
-          {ws.mode === "local" && <Chip tone="warning" className="hidden sm:inline-flex">Sample data</Chip>}
+          <Chip tone="warning" className="hidden sm:inline-flex">Demo · Sample data</Chip>
           <div className="relative ml-auto" ref={bellRef}>
             <button className="btn btn-line relative p-2" aria-label={`Notifications, ${openAlerts.length} open alerts`} aria-expanded={bell} onClick={() => setBell((b) => !b)}>
               <BellRing className="size-4" />{openAlerts.length > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-crit text-[0.6rem] font-bold text-white">{openAlerts.length}</span>}
@@ -94,6 +85,11 @@ export default function Dashboard() {
             )}
           </div>
         </header>
+        <div role="note" className="no-print flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-warn/30 bg-warn/[0.08] px-4 py-2 text-xs text-ink sm:px-6">
+          <FlaskConical className="size-3.5 text-warn" aria-hidden="true" />
+          <span><b>Live demo · Sample data</b> · Runs in your browser — nothing is sent to a server. Plant, assets and readings are fictional.</span>
+          <button className="ml-auto inline-flex items-center gap-1 text-muted underline-offset-2 hover:text-ink hover:underline" onClick={() => go("settings")}><RotateCcw className="size-3" />Reset demo data</button>
+        </div>
         <main className="p-4 sm:p-6 lg:p-8">{panel}</main>
       </div>
     </div>

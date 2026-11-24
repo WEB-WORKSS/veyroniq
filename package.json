@@ -8,15 +8,12 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "assets": "node scripts/render-assets.mjs",
-    "check": "node scripts/check-answers.mjs",
-    "docs": "node scripts/generate-docs.mjs"
+    "assets": "node scripts/render-assets.mjs"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "amazon-cognito-identity-js": "^6.3.12",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

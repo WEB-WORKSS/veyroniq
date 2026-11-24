@@ -1,5 +1,6 @@
 import { Activity, AlarmClock, ListChecks, BarChart3, Wrench, CalendarClock, Gauge, Cable, Brain, ClipboardCheck } from "lucide-react";
 import { SectionHead } from "../ui/primitives.jsx";
+import { IndustryStats, TodayVs } from "./Extra.jsx";
 
 export function Highlights() {
   const items = [
@@ -48,6 +49,9 @@ export function Problem() {
             </div>
           ))}
         </div>
+        <IndustryStats />
+        <h3 className="mt-16 text-2xl font-bold">From reacting to breakdowns to planning repairs you can defend.</h3>
+        <TodayVs />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {cases.map(([ind, t, d]) => (
             <article key={ind} className="rounded-2xl border border-line p-6">
@@ -136,7 +140,7 @@ export function Features() {
     <section id="product" className="border-y border-line bg-bg-2 py-24">
       <div className="wrap">
         <SectionHead eyebrow="Product" title="From sensor signal to scheduled work order."
-          lede="Five capabilities in one workflow: monitor every asset, detect what's abnormal, forecast what it means, recommend the fix and measure the result. The sample workspace lets you try the monitoring, alert, work-order and analytics screens today; detection and forecasting models are being built." />
+          lede="Five capabilities in one workflow: monitor every asset, detect what's abnormal, forecast what it means, recommend the fix and measure the result. The live demo lets you try the monitoring, alert, work-order and analytics screens today; detection and forecasting models are being built." />
         <div className="space-y-5">
           {F.map((f, i) => (
             <article key={f.n} className={`card grid items-center gap-8 p-6 md:p-8 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>

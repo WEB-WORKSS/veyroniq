@@ -1,19 +1,13 @@
 import { Component, lazy, Suspense, useEffect } from "react";
-import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/layout/Header.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Spinner } from "./components/ui/primitives.jsx";
 import { useSeo } from "./hooks/useSeo.js";
-import Home from "./pages/Home.jsx";
-import Privacy from "./pages/Privacy.jsx";
-import Terms from "./pages/Terms.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import Login from "./pages/Login.jsx";
-import Signup from "./pages/Signup.jsx";
-import ForgotPassword from "./pages/ForgotPassword.jsx";
+import { PAGES } from "./routes.jsx";
 
-const Onboarding = lazy(() => import("./pages/Onboarding.jsx"));
-const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
+const Demo = lazy(() => import("./pages/Demo.jsx"));
 
 class ErrorBoundary extends Component {
   state = { error: null };
@@ -53,16 +47,11 @@ export default function App() {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route element={<Site />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
+            {Object.entries(PAGES).map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}
             <Route path="*" element={<NotFound />} />
           </Route>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/onboarding" element={<Onboarding />} />
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/demo" element={<Demo />} />
+          <Route path="/dashboard" element={<Navigate to="/demo" replace />} />
         </Routes>
       </Suspense>
     </ErrorBoundary>
