@@ -130,6 +130,11 @@ export function Contact({ asPage = false }) {
           <a href={`mailto:${business.email}`} className="mt-8 flex items-center gap-3 rounded-2xl border border-line p-5 hover:border-cyan">
             <Mail className="size-5 text-cyan" /><span><span className="block text-xs text-faint">Email</span><span className="font-semibold text-ink">{business.email}</span></span>
           </a>
+          {business.facts.linkedinCompanyUrl.status === "verified" && business.facts.linkedinCompanyUrl.value && (
+            <a href={business.facts.linkedinCompanyUrl.value} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-3 rounded-2xl border border-line p-5 hover:border-cyan">
+              <Linkedin className="size-5 text-cyan" /><span><span className="block text-xs text-faint">LinkedIn</span><span className="font-semibold text-ink">Follow Veyroniq</span></span>
+            </a>
+          )}
           <WhatNext />
           <p className="mt-4 text-xs text-faint">No commitment: a request is not a subscription. Please don't include confidential plant data in this form.</p>
         </div>

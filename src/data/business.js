@@ -43,7 +43,7 @@ export const business = {
     foundingYear: { value: "2026", status: "verified", note: "Stated on the live site. Confirm against incorporation documents." },
     headquarters: { value: null, status: "missing", note: "City and country, if the founder wants them shown." },
     teamSize: { value: "1", status: "assumed", note: "Only the founder is listed publicly. Update if others work on Veyroniq." },
-    linkedinCompanyUrl: { value: null, status: "missing", note: "Only linked once a verified company page exists." },
+    linkedinCompanyUrl: { value: "https://www.linkedin.com/company/veyro-niq", status: "verified", note: "Company page provided by the founder." },
     founderLinkedin: { value: null, status: "missing", note: "Add the founder's personal LinkedIn URL to show it on the Team section." },
     traction: { value: null, status: "missing", note: "No pilots, users or revenue are claimed. Add verified milestones when they exist." },
     pricing: { value: "indicative", status: "assumed", note: "Website pricing is indicative launch pricing, not a confirmed offer. Confirm before taking payment." },

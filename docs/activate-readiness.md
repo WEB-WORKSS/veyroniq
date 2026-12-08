@@ -31,4 +31,3 @@ Checked against the website prompt, Part I. "Pass" means the live site meets it 
 - Headquarters city/country (not shown until confirmed)
 - Team size (currently 1)
 - Founder bio wording
-- LinkedIn company page (not linked until it exists)

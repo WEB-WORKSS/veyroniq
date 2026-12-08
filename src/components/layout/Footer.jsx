@@ -17,7 +17,7 @@ export function Footer() {
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{business.oneLiner} Know which machine will fail, when, and what to fix first.</p>
           <a href={`mailto:${business.email}`} className="mt-4 inline-block text-sm text-ink hover:text-cyan">{business.email}</a>
-          {li.status === "verified" && li.value && <a href={li.value} className="mt-2 block text-sm text-muted hover:text-cyan" rel="noopener">LinkedIn</a>}
+          {li.status === "verified" && li.value && <a href={li.value} className="mt-2 block text-sm text-muted hover:text-cyan" target="_blank" rel="noopener noreferrer">LinkedIn</a>}
         </div>
         {cols.map(([h, links]) => (
           <nav key={h} aria-label={h}>
