@@ -5,6 +5,7 @@ import { Showcase } from "../components/sections/Showcase.jsx";
 import { Solutions, Pricing, AwsSection } from "../components/sections/Commercial.jsx";
 import { Team, Faq, Contact } from "../components/sections/Company.jsx";
 import { PageIntro, Comparison, AiUse, Safeguards, Roadmap, ClosingCta } from "../components/sections/Extra.jsx";
+import { DowntimeCalculator, Integrations, PilotMetrics } from "../components/sections/Value.jsx";
 import { SectionHead } from "../components/ui/primitives.jsx";
 import { business, aws } from "../data/business.js";
 
@@ -22,6 +23,7 @@ export function ProductPage() {
         lede="Veyroniq monitors every connected asset, detects abnormal behaviour, forecasts what it means, recommends the fix and measures the result. Monitoring, alerts, work orders, inspections and reports can be tried in the live demo today; detection and forecasting models are being built."><DemoLinks /></PageIntro>
       <Features />
       <Showcase />
+      <Integrations />
       <Comparison />
       <ClosingCta />
     </>
@@ -47,6 +49,7 @@ export function HowItWorksPage() {
         </div>
       </section>
       <AiUse />
+      <PilotMetrics />
       <ClosingCta />
     </>
   );
@@ -58,6 +61,7 @@ export function SolutionsPage() {
       <PageIntro eyebrow="Solutions" title="Built for operations where downtime is expensive."
         lede="Maintenance and reliability teams in manufacturing, food processing, mining and oil & gas use Veyroniq to see which asset needs attention first and plan the work into scheduled stops." />
       <Solutions />
+      <DowntimeCalculator />
       <ClosingCta />
     </>
   );
@@ -80,6 +84,7 @@ export function TechnologyPage() {
     <>
       <PageIntro eyebrow="Technology" title="How We Use Amazon Web Services" lede={aws.intro} />
       <AwsSection />
+      <Integrations />
       <section className="py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
@@ -128,6 +133,7 @@ export function PricingPage() {
     <>
       <PageIntro eyebrow="Pricing" title="Simple plans, priced by the assets you monitor." lede="Proposed launch pricing in USD, excluding taxes. No payment is taken today. Every plan starts with an early-access conversation." />
       <Pricing />
+      <DowntimeCalculator />
       <ClosingCta />
     </>
   );

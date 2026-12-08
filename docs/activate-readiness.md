@@ -31,3 +31,13 @@ Checked against the website prompt, Part I. "Pass" means the live site meets it 
 - Headquarters city/country (not shown until confirmed)
 - Team size (currently 1)
 - Founder bio wording
+
+## Buyer and reviewer checks added (Dec 2026)
+
+Based on what predictive-maintenance buyers compare (sensor/protocol support, CMMS hand-off, ROI evidence, false-alert rate) and common Activate rejection reasons (thin or mismatched website, no public profile, email/domain mismatch):
+
+- Downtime cost calculator (home, solutions, pricing): user's own figures, method shown, no claimed results.
+- Integrations section (home, product, technology): MQTT/OPC UA/Modbus via gateway, CSV/historian import, CMMS export and webhook; marked in development.
+- Pilot measures (home, how it works): lead time, false-alert rate, confirmed findings, downtime vs baseline; 12-week pilot plan.
+- LinkedIn company page linked in footer, contact page and structured data.
+- Still on the founder: apply with the fawaz@veyroniq.site address on the AWS account, Builder ID and application.
