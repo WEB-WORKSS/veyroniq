@@ -20,10 +20,13 @@ export function Team() {
             <div className="relative">
               <p className="eyebrow">Meet the founder</p>
               <h3 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-none">{p.name}</h3>
-              <p className="mt-3 text-lg font-semibold text-cyan">{p.title}, {business.name}</p>
+              <p className="mt-3 text-lg font-semibold text-cyan">{p.title}, {business.facts.linkedinCompanyUrl.value
+                ? <a href={business.facts.linkedinCompanyUrl.value} className="underline decoration-cyan/40 underline-offset-4 hover:decoration-cyan" rel="noopener noreferrer" target="_blank">{business.name}</a>
+                : business.name}</p>
               <p className="mt-4 max-w-2xl leading-relaxed text-muted">{p.bio}</p>
               {p.owns && <div className="mt-4 flex flex-wrap gap-2">{p.owns.map((o) => <span key={o} className="chip border-line-2 bg-bg-2 text-muted">{o}</span>)}</div>}
               <div className="mt-6 flex flex-wrap gap-3">
+                {business.facts.linkedinCompanyUrl.value && <a href={business.facts.linkedinCompanyUrl.value} className="btn btn-primary" rel="noopener noreferrer" target="_blank"><Linkedin className="size-4" />{business.name} on LinkedIn</a>}
                 <a href={`mailto:${p.email}`} className="btn btn-line"><Mail className="size-4" />{p.email}</a>
                 {p.linkedin && <a href={p.linkedin} className="btn btn-line" rel="noopener" target="_blank"><Linkedin className="size-4" />LinkedIn</a>}
               </div>
